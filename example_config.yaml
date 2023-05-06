@@ -1,0 +1,78 @@
+# Example Configuration File for ROS2 Remote Provisioning Tool
+# Use this as a template for your robot fleet configuration
+
+global:
+  # Default ROS2 distribution
+  default_ros2_distro: "humble"
+  
+  # Default workspace path
+  default_workspace: "~/ros2_ws"
+  
+  # Retry configuration
+  retry_attempts: 3
+  retry_delay: 5  # seconds
+  
+  # Parallel provisioning settings
+  parallel_provisioning: false
+  max_parallel: 3  # Maximum number of robots to provision simultaneously
+  
+  # Logging configuration
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "provisioning.log"
+  report_file: "provisioning_report.json"
+  
+  # Advanced features
+  enable_rollback: true  # Enable rollback on failure
+  preflight_checks: true  # Run system checks before provisioning
+
+robots:
+  # Robot 1: Differential drive robot with RPLIDAR
+  - name: "robot1"
+    host: "192.168.1.100"
+    username: "robot"
+    key_file: "~/.ssh/id_rsa"
+    port: 22
+    ros2_distro: "humble"
+    workspace_path: "~/ros2_ws"
+    robot_type: "differential_drive"
+    encoder_package: "https://github.com/ros-controls/ros2_control.git"
+    lidar_package: "https://github.com/Slamtec/rplidar_ros2.git"
+    timeout: 300
+    skip_steps: []  # Steps to skip: ["configure_nav2", "configure_rviz2"]
+    custom_packages:
+      - name: "my_custom_package"
+        url: "https://github.com/your-org/custom-pkg.git"
+        branch: "main"
+    nav2_config:
+      amcl:
+        use_sim_time: false
+        alpha1: 0.2
+        alpha2: 0.2
+  
+  # Robot 2: Omnidirectional robot with YDLIDAR
+  - name: "robot2"
+    host: "192.168.1.101"
+    username: "robot"
+    password: "secure_password"  # Use key_file instead for better security
+    port: 22
+    ros2_distro: "humble"
+    workspace_path: "~/ros2_ws"
+    robot_type: "omnidirectional"
+    encoder_package: "https://github.com/your-org/omni-encoder.git"
+    lidar_package: "https://github.com/YDLIDAR/ydlidar_ros2_driver.git"
+    timeout: 300
+    skip_steps: []
+  
+  # Robot 3: Ackermann steering robot
+  - name: "robot3"
+    host: "192.168.1.102"
+    username: "robot"
+    key_file: "~/.ssh/id_rsa"
+    port: 2222  # Custom SSH port
+    ros2_distro: "foxy"  # Different ROS2 distribution
+    workspace_path: "~/custom_ros2_ws"
+    robot_type: "ackermann"
+    encoder_package: "https://github.com/your-org/ackermann-encoder.git"
+    lidar_package: "https://github.com/Slamtec/rplidar_ros2.git"
+    timeout: 600  # Longer timeout for slower systems
+    skip_steps: ["configure_rviz2"]  # Skip RViz2 configuration
