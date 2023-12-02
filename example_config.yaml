@@ -76,3 +76,4 @@ robots:
     lidar_package: "https://github.com/Slamtec/rplidar_ros2.git"
     timeout: 600  # Longer timeout for slower systems
     skip_steps: ["configure_rviz2"]  # Skip RViz2 configuration
+
