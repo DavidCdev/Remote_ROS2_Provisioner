@@ -188,3 +188,4 @@ class PluginManager:
             logger.warning(f"Validation failed for {package_type}, continuing...")
         
         return True
+
