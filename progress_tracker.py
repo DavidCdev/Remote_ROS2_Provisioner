@@ -345,3 +345,4 @@ class ProgressTracker:
         bar = '=' * filled + '-' * (bar_length - filled)
         
         print(f"\r[{bar}] {percentage:.1f}% ({completed}/{total})", end='', flush=True)
+
