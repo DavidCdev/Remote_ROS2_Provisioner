@@ -208,3 +208,4 @@ class StateManager:
         
         self.snapshots = state_data.get('snapshots', {})
         self.rollback_stack = state_data.get('rollback_stack', [])
+
