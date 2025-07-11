@@ -219,3 +219,4 @@ class ConfigManager:
             yaml.dump(template, f, default_flow_style=False, sort_keys=False)
         
         logger.info(f"Created template config at {output_path}")
+
