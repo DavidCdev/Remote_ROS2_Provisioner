@@ -326,3 +326,4 @@ class PreflightChecker:
             }
         
         return len(results.get('failed', [])) == 0
+
